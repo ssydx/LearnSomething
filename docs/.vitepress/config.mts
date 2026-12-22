@@ -25,19 +25,19 @@ const user_config: UserConfig<DefaultTheme.Config> = {
     nav: [
       {
         text: "HTML",
-        link: '/HTML',
+        link: '/HTML/',
       },
       {
         text: "CSS",
-        link: '/CSS',
+        link: '/CSS/',
       },
       {
         text: "JavaScript",
-        link: '/JS',
+        link: '/JS/',
       },
       {
         text: "WebAPIs",
-        link: '/WebAPIs',
+        link: '/WebAPIs/',
       },
     ],
     lightModeSwitchTitle: '切换为浅色模式',
