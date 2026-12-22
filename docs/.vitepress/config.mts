@@ -23,6 +23,7 @@ const comm_sidebar_config: VitePressSidebarOptions = {
 }
 
 const user_config: UserConfig<DefaultTheme.Config> = {
+  base: '/LearnSomething/',
   title: "Learn Something",
   description: "Learn Something for personal!",
   themeConfig: {
