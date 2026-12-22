@@ -1,22 +1,10 @@
-# 语言概览
+# 概览
 
 ```shell
 HTML(Hyper Text Markup Language): 即超文本标记语言, 是万维网的核心标记语言
-
-
-HTML 标记标签通常被称为 HTML 标签 (HTML tag)。
-
-HTML 标签是由**尖括号**包围的关键词，比如 <html>
-HTML 标签通常是**成对出现**的，比如 <h1> 和 </h1>
-标签对中的第一个标签是**开始标签**，第二个标签是**结束标签**
-开始和结束标签也被称为**开放标签**和**闭合标签**
-
-HTML 元素以**开始标签**起始
-HTML 元素以**结束标签**终止
-**元素的内容**是开始标签与结束标签之间的内容
-某些 HTML 元素具有**空内容（empty content）**
-空元素**在开始标签中进行关闭**（以开始标签的结束而结束）
-大多数 HTML 元素可拥有**属性**
+XML(Extensible Markup Language): 即扩展标记语言, 常用于数据和配置
+SVG(Scalable Vector Graphics): 即可缩放矢量图形, 常用于无损矢量图片
+Markdown: 是一种简易的标记语言, 常用于文档编写
 ```
 
 解析网站 [Live DOM Viewer](https://software.hixie.ch/utilities/js/live-dom-viewer/)
@@ -73,88 +61,6 @@ W3C 之后的重点转向 XHTML 模块化, 同时研究 XHTML2(不兼容 HTML/XH
 不能在 <script>、<style>、<title>、<textarea> 元素内使用
 ```
 
-## 全局属性
-
-```shell
-在任何 HTML 上均可使用, 尽管可能没有效果, 可能有特殊行为
-```
-
-### DOM 定义
-
-```shell
-# 标识(具有唯一性, 常作为文档 ankor)
-id
-# 类型(伪类某种意义上就是一种特殊的 class, 本质是特殊状态的元素)
-class
-# 插槽(Web Components 相关)
-slot
-```
-
-### HTML 扩展
-
-```shell
-# 内联样式
-style
-
-# 悬停提示
-title
-# 语言类型
-lang
-# 弹出窗口
-popover
-# 设置聚焦元素的快捷键
-accesskey
-# 文本方向(ltr rtl auto)
-dir
-# 虚拟键盘的enter键提示语
-enterkeyhint
-# 聚焦索引(用于通过 tab 切换聚焦元素的顺序)
-tabindex
-# 仅显示元素，但取消其他一切功能
-inert
-# 指定虚拟键盘的模式
-inputmode
-# Web Components 相关
-is
-# 安全令牌
-nonce
-
-# 自动大写
-autocapitalize
-# 自动聚焦
-autofocus
-# 能否编辑
-contenteditable
-# 能否拖拽
-draggable
-# 是否隐藏
-hidden
-# 是否翻译
-translate
-# 拼写检查
-spellcheck
-
-itemid
-itemprop
-itemref
-itemscope
-itemtype
-
-# 特殊
-data-*
-
-# MDN 未包含
-autocorrect
-headingoffset
-headingreset
-writingsuggestions
-
-# HTML 未包含?
-part
-role
-virtualkeyboardpolicy
-```
-
 ## 术语
 
 ```shell
@@ -201,7 +107,6 @@ fr 法语
 de 德语
 ja 日语
 ru 俄语
-
 ```
 
 ## 国家(地区)类型

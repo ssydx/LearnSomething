@@ -1,4 +1,4 @@
-# JavaScript
+# 概览
 
 ```shell
 简称 JS, 是前端开发的三大件之一(另外两者是 HTML, CSS)

@@ -4,6 +4,31 @@ import {withSidebar} from "vitepress-sidebar";
 
 const name = 'LearnSomething'
 
+const PATHS = {
+  HTML: {
+    scanStartPath: '01.HTML',
+    resolvePath: '/HTML/'
+  },
+  CSS: {
+    scanStartPath: '02.CSS',
+    resolvePath: '/CSS/'
+  },
+  JS: {
+    scanStartPath: '03.JS',
+    resolvePath: '/JS/'
+  },
+  WebAPIs: {
+    scanStartPath: '04.WebAPIs',
+    resolvePath: '/WebAPIs/'
+  },
+}
+
+function genNav(Paths: Record<string, {scanStartPath: string, resolvePath: string}>): DefaultTheme.NavItem[] {
+  return Object.entries(Paths).map(([key, value]) => ({
+    text: key,
+    link: value.resolvePath
+  }))
+}
 const user_config: UserConfig<DefaultTheme.Config> = {
   // 站点配置
   title: name,
@@ -22,24 +47,7 @@ const user_config: UserConfig<DefaultTheme.Config> = {
     search: {
       provider: 'local',
     },
-    nav: [
-      {
-        text: "HTML",
-        link: '/HTML/',
-      },
-      {
-        text: "CSS",
-        link: '/CSS/',
-      },
-      {
-        text: "JavaScript",
-        link: '/JS/',
-      },
-      {
-        text: "WebAPIs",
-        link: '/WebAPIs/',
-      },
-    ],
+    nav: genNav(PATHS),
     lightModeSwitchTitle: '切换为浅色模式',
     darkModeSwitchTitle: '切换为深色模式',
     darkModeSwitchLabel: '切换模式',
@@ -101,27 +109,12 @@ const comm_sidebar_config: VitePressSidebarOptions = {
   ],
   useTitleFromFileHeading: true,
 }
-const sidebar_config: VitePressSidebarOptions[] = [
-  {
-    scanStartPath: '01.HTML',
-    resolvePath: '/HTML/',
+function genSidebar(Paths: Record<string, {scanStartPath: string, resolvePath: string}>): VitePressSidebarOptions[] {
+  return Object.entries(Paths).map(([_, value]) => ({
+    scanStartPath: value.scanStartPath,
+    resolvePath: value.resolvePath,
     ...comm_sidebar_config,
-  },
-  {
-    scanStartPath: '02.CSS',
-    resolvePath: '/CSS/',
-    ...comm_sidebar_config,
-  },
-  {
-    scanStartPath: '03.JS',
-    resolvePath: '/JS/',
-    ...comm_sidebar_config,
-  },
-  {
-    scanStartPath: '04.WebAPIs',
-    resolvePath: '/WebAPIs/',
-    ...comm_sidebar_config,
-  },
-]
+  }))
+}
 
-export default defineConfig(withSidebar(user_config, sidebar_config))
+export default defineConfig(withSidebar(user_config, genSidebar(PATHS)))
