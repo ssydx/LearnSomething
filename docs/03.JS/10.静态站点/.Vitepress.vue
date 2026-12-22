@@ -7,3 +7,4 @@ console.log('hello 5_VitePress!');
   background-color: green;
 }
 </style>
+<span :class="$style.cls">高亮文本</span>
