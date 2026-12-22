@@ -15,5 +15,8 @@
   "devDependencies": {
     "vitepress": "^1.6.4",
     "vitepress-sidebar": "^1.41.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
   }
 }
