@@ -97,7 +97,7 @@ const comm_sidebar_config: VitePressSidebarOptions = {
   includeEmptyFolder: false,
   includeDotFiles: false,
   includeRootIndexFile: true,
-  includeFolderIndexFile: false,
+  includeFolderIndexFile: true,
   
   prefixSeparator: '.',
   removePrefixAfterOrdering: true,
