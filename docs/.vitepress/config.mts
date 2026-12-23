@@ -21,6 +21,10 @@ const PATHS = {
     scanStartPath: '04.WebAPIs',
     resolvePath: '/WebAPIs/'
   },
+  AI: {
+    scanStartPath: '09.AI',
+    resolvePath: '/AI/'
+  },
 }
 
 function genNav(Paths: Record<string, {scanStartPath: string, resolvePath: string}>): DefaultTheme.NavItem[] {
