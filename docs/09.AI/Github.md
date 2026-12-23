@@ -14,7 +14,7 @@
 
 
 # 修改默认分支之后
-# 本地仓库的cao'z
+# 本地仓库的操作
 git branch -m main master
 git fetch origin
 git branch -u origin/master master
