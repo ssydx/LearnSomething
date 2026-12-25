@@ -21,6 +21,10 @@ const PATHS = {
     scanStartPath: '04.WebAPIs',
     resolvePath: '/WebAPIs/'
   },
+  CICD: {
+    scanStartPath: '05.CICD',
+    resolvePath: '/CICD/'
+  },
   AI: {
     scanStartPath: '09.AI',
     resolvePath: '/AI/'
