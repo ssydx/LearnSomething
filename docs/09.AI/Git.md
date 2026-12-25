@@ -27,17 +27,13 @@ git push origin master
 git branch --set-upstream-to=origin/master master
 ```
 
-## 目录结构
-
-```shell
-工作区: 项目目录
-暂存区: 临时保存
-仓库区: 分为本地仓库和远程仓库
-```
-
 ## 文件状态
 
 ```shell
+工作区(Working area): 项目目录
+暂存区(Staged): 临时保存
+仓库区(Repository): 分为本地仓库和远程仓库
+
 # 未提交(绿色, 未 git commit)
 # 新增(A)/删除(D)/修改(M)/Copied(复制)/重命名(R)
 Changes to be committed:
@@ -59,13 +55,33 @@ Untracked files:
         untracked.txt
 ```
 
+## 配置文件
+
+```shell
+# 系统级 --system
+Unix: /etc/gitconfig
+Window: C:\ProgramData\Git\config # 仅限 Git > 2.x
+C:\Documents and Settings\All Users\Application Data\Git\config 
+# 全局级 --global
+Unix: ~/.gitconfig 或 ~/.config/git/config
+Window: C:\Users\$USER\.gitconfig 
+# 本地级 --local
+.git/config
+```
+
 ## 数据文件
 
 ### .git/
 
 ```shell
-仓库中的.git文件夹存储该git仓库的所有信息
-不可删除，删除后所有git信息都会丢失！！！
+.git/ # 仓库的数据信息
+  hooks/
+  info/
+  objects/
+  refs/
+  config # 本地级配置
+  description
+  HEAD
 ```
 
 ### .gitignore
@@ -504,26 +520,28 @@ diff
 ### git config
 
 ```shell
-config
-    --global
-    ｜ 全局配置
-        user.name ...
-        ｜ 配置用户名称
-        ｜ 不加内容为输出当前用户名称
-        user.email ...
-        ｜ 配置用户邮箱
-        ｜ 不加内容为输出当前用户邮箱
-        core.editor ...
-        ｜ 配置默认文本编辑器
-        ｜ 不加内容为输出当前默认文本编辑器
-        credential.helper store
-        ｜ 配置凭据到本地（避免每次访问远程仓库都要输入密码）
-        ｜ 不加store为输出当前默认文本编辑器
-        alias.<name> ...
-        ｜ 设置别名
-        ｜ 例如git config --global alias.loggraph 'log --oneline --graph --decorate --all'
-        --list
-        ｜ 输出配置信息
+usage: git config list [<file-option>] [<display-option>] [--includes]
+   or: git config get [<file-option>] [<display-option>] [--includes] [--all] [--regexp] [--value=<pattern>] [--fixed-value] [--default=<default>] [--url=<url>] <name>
+   or: git config set [<file-option>] [--type=<type>] [--all] [--value=<pattern>] [--fixed-value] <name> <value>
+   or: git config unset [<file-option>] [--all] [--value=<pattern>] [--fixed-value] <name>
+   or: git config rename-section [<file-option>] <old-name> <new-name>
+   or: git config remove-section [<file-option>] <name>
+   or: git config edit [<file-option>]
+   or: git config [<file-option>] --get-colorbool <name> [<stdout-is-tty>]
+
+file-option
+   --list
+   --system
+   --global
+   --local
+
+
+user.name
+user.email
+core.editor
+credential.helper store
+
+# git config --global alias.loggraph 'log --oneline --graph --decorate --all'
 ```
 
 ### git remote
@@ -568,3 +586,10 @@ git fetch
 
 # git checkout 如今拆分为 git switch 和 git restore
 ```
+
+## 裸仓库(中心仓库)
+
+```shell
+# 仓库不具有工作区(避免冲突), 仅用于远程推拉
+```
+
