@@ -17,17 +17,29 @@ const PATHS = {
     scanStartPath: '03.JS',
     resolvePath: '/JS/'
   },
-  WebAPIs: {
-    scanStartPath: '04.WebAPIs',
-    resolvePath: '/WebAPIs/'
-  },
-  CICD: {
-    scanStartPath: '05.CICD',
-    resolvePath: '/CICD/'
-  },
+  // Python: {
+  //   scanStartPath: '04.Python',
+  //   resolvePath: '/Python/'
+  // },
+  // Java: {
+  //   scanStartPath: '05.Java',
+  //   resolvePath: '/Java/'
+  // },
   AI: {
     scanStartPath: '09.AI',
     resolvePath: '/AI/'
+  },
+  // Linux: {
+  //   scanStartPath: '11.Linux',
+  //   resolvePath: '/Linux/'
+  // },
+  // Container: {
+  //   scanStartPath: '12.Container',
+  //   resolvePath: '/Container/'
+  // },
+  CICD: {
+    scanStartPath: '13.CICD',
+    resolvePath: '/CICD/'
   },
 }
 
