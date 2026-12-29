@@ -37,6 +37,10 @@ const PATHS = {
   //   scanStartPath: '12.Container',
   //   resolvePath: '/Container/'
   // },
+  DataFormat: {
+    scanStartPath: '10.DataFormat',
+    resolvePath: '/DataFormat/'
+  },
   CICD: {
     scanStartPath: '13.CICD',
     resolvePath: '/CICD/'

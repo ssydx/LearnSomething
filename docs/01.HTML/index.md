@@ -3,7 +3,8 @@
 ```shell
 HTML(Hyper Text Markup Language): 即超文本标记语言, 是万维网的核心标记语言
 XML(Extensible Markup Language): 即扩展标记语言, 常用于数据和配置
-SVG(Scalable Vector Graphics): 即可缩放矢量图形, 常用于无损矢量图片
+  SVG(Scalable Vector Graphics): 即可缩放矢量图形, 常用于无损矢量图片
+  MathML(Mathematical Markup Language): 即数学标记语言
 Markdown: 是一种简易的标记语言, 常用于文档编写
 ```
 
@@ -39,28 +40,6 @@ W3C 之后的重点转向 XHTML 模块化, 同时研究 XHTML2(不兼容 HTML/XH
 # article section 定位最是模糊, 难以达成共识, 且和 div 定位重叠
 # hgroup 因文档大纲算法的破产几乎没有实际意义(其在 W3C 终止的 HTML5 标准中被移除, 但仍在 HTML Living Standard 标准中)
 # data/time 前者基本被 JSON-LD 取代, 后者则极其常见
-
-字符实体
-符号编码
-对于布尔型属性, 不写就是false, 只要写了就是 true, 不关心属性值
-编辑器
-各种文本编辑器或代码编辑器均可编写, 保存为 html 格式, 注意字符编码
-
-元素由开始标签/结束标签/内容及属性构成
-```
-
-## 文档类型
-
-```shell
-文档类型 <!DOCTYPE html>
-```
-
-## 注释方式
-
-```shell
-<!--...-->
-注释文本不能以字符串 > 或 -> 开头, 不能包含字符串 --> 或 --!>, 也不能以字符串 <!- 结束, 但允许字符串 <! 出现。
-不能在 <script>、<style>、<title>、<textarea> 元素内使用
 ```
 
 ## 术语
@@ -82,16 +61,15 @@ pixel
   长度方向的像素个数*宽度方向的像素个数
 
 ppi
-
   每英寸像素数
   逻辑像素为96ppi
 
   以oppo reno9pro为例
     2412*1080
     长宽比2.23
-    ​6.7英寸
-    ​6.16英寸*2.74英寸
-    ​394ppi
+    6.7英寸
+    6.16英寸*2.74英寸
+    394ppi
 
 元素的属性，元素的类别，元素的标识符，元素的样式
 ```
