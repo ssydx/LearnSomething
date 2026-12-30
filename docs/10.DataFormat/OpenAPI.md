@@ -17,18 +17,20 @@ major.minor.patch
 3.0.x 兼容范围最广
 3.1.x 主流选择推荐
 3.2.x 前瞻尝鲜使用
+
+# 本文基于 OpenAPI 3.0.x, 3.1.x/3.2.x 部分将进行说明
 ```
 
 ## 标准字段
 
-### openapi🔥🔥🔥
+### openapi
 
 ```yaml
 # REQUIRED, string
 openapi:
 ```
 
-### info🔥🔥🔥
+### info
 
 ```yaml
 # REQUIRED, Info Object
@@ -37,7 +39,10 @@ info:
   title:
   # REQUIRED, string
   version:
+  # 3.2.x, string
+  summary:
   # string
+  # 可选支持 CommonMark
   description:
   # Contact Object
   contact:
@@ -53,6 +58,8 @@ info:
     name:
     # string
     url:
+    # 3.1.x, string
+    identifier:
   # string
   termsOfService:
 ```
@@ -65,30 +72,44 @@ externalDocs:
   # REQUIRED, string
   url:
   # string
+  # 可选支持 CommonMark
   description:
 ```
 
-### tags🔥
+### tags
 
 ```yaml
 # [Tag Object]
 tags:
   # REQUIRED, string
 - name:
+  # 3.2.x, string
+  summary:
   # string
+  # 可选支持 CommonMark
   description:
   # External Documentation Object
   externalDocs:
+  # 3.2.x, string
+  parent:
+  # 3.2.x, string
+  kind:
+  # Any
+  # 可选支持扩展字段, 似乎其他字段也支持
+  <x-*>:
 ```
 
-### servers🔥
+### servers
 
 ```yaml
 # [Server Object]
 servers:
   # REQUIRED, string
 - url:
+  # 3.2.x, string
+  name:
   # string
+  # 可选支持 CommonMark
   description:
   # Map[string, Server Variable Object]
   variables:
@@ -96,6 +117,7 @@ servers:
       # REQUIRED, string
       default:
       # string
+      # 可选支持 CommonMark
       description:
       # [string]
       enum:
@@ -110,16 +132,17 @@ security:
 - <name>:
 ```
 
-### paths🔥🔥🔥🔥🔥
+### paths
 
 ```yaml
 # REQUIRED, Paths Object
 paths: 
   # Path Item Object
+  # {} 内标记为动态参数
   <path>:
 ```
 
-### components🔥
+### components
 
 ```yaml
 # Components Object
@@ -144,9 +167,27 @@ components:
   callbacks:
 ```
 
+### webhooks
+
+```yaml
+# 3.1.x, Paths Object
+```
+
+### $self
+
+```yaml
+# 3.2.x, string
+```
+
+### jsonSchemaDialect
+
+```yaml
+# 3.2.x, string
+```
+
 ## 参考对象
 
-### Path Item Object🔥🔥🔥
+### Path Item Object
 
 ```yaml
 # string
@@ -154,9 +195,8 @@ $ref:
 # string
 summary:
 # string
+# 可选支持 CommonMark
 description:
-# [Parameter Object | Reference Object]
-parameters:
 
 # Operation Object
 get:
@@ -174,18 +214,36 @@ head:
 patch:
 # Operation Object
 trace:
+# 3.2.x, Operation Object
+query:
 
+# [Parameter Object | Reference Object]
+parameters:
 # [Server Object], 见 servers
 servers:
+# 3.2.x, Map[string, Operation Object]
+additionalOperations:
+  # Operation Object
+  <method>:
 ```
 
-### Operation Object🔥🔥🔥
+### Operation Object
 
 ```yaml
 # string
 summary:
 # string
+# 可选支持 CommonMark
 description:
+
+# External Documentation Object, 见 exteralDocs
+externalDocs:
+# [string]
+tags:
+# [Server Object], 见 servers
+servers:
+# [Security Requirement Object], 见 security
+security:
 
 # [Parameter Object | Reference Object]
 parameters:
@@ -200,25 +258,19 @@ operationId:
 callbacks:
 # boolean
 deprecated:
-
-# External Documentation Object, 见 exteralDocs
-externalDocs:
-# [string]
-tags:
-# [Server Object], 见 servers
-servers:
-# [Security Requirement Object], 见 security
-security:
 ```
 
-### Parameter Object🔥🔥🔥
+### Parameter Object
 
 ```yaml
-# string
-in:
-# string
+# REQUIRED, string
 name:
+# REQUIRED, string
+# query|querystring(3.2.x)|header|path|cookie
+in:
+
 # string
+# 可选支持 CommonMark
 description:
 # boolean
 required:
@@ -226,27 +278,38 @@ required:
 deprecated:
 # boolean
 allowEmptyValue:
-# boolean
-deprecated:
 
-# [Security Requirement Object], 见 security
-security:
-# [Server Object], 见 servers
-servers:
+# string
+# matrix|label|form|simple|spaceDelimited|pipeDelimited|deepObject|cookie(3.2.x)
+style:
+# boolean
+explode:
+# boolean
+allowReserved:
+# Schema Object | Reference Object
+schema:
+# Any
+example:
+# Map[string, Example Object | Reference Object]
+examples:
+
+# Map[string, Media Type Object | ReferenceObject(3.2.x)]
+content:
 ```
 
-### Request Body Object🔥🔥🔥
+### Request Body Object
 
 ```yaml
 # REQUIRED, Map[string, Media Type Object]
 content:
 # string
+# 可选支持 CommonMark
 description:
 # boolean
 required:
 ```
 
-### Responses Object🔥🔥🔥
+### Responses Object
 
 ```yaml
 # Response Object | Reference Object
@@ -255,10 +318,13 @@ default:
 <code>:
 ```
 
-### Response Object🔥🔥🔥
+### Response Object
 
 ```yaml
+# 3.2.x, string
+summary:
 # REQUIRED, string
+# 可选支持 CommonMark
 description:
 # Map[string, Header Object | Reference Object]
 headers:
@@ -268,18 +334,38 @@ content:
 links:
 ```
 
-### Header Object🔥
+### Header Object
 
 ```yaml
 # string
+# 可选支持 CommonMark
 description:
 # boolean
 required:
 # boolean
 deprecated:
+# boolean
+allowEmptyValue:
+
+# string
+# matrix|label|form|simple|spaceDelimited|pipeDelimited|deepObject|cookie(3.2.x)
+style:
+# boolean
+explode:
+# boolean
+allowReserved:
+# Schema Object | Reference Object
+schema:
+# Any
+example:
+# Map[string, Example Object | Reference Object]
+examples:
+
+# Map[string, Media Type Object | ReferenceObject(3.2.x)]
+content:
 ```
 
-### Media Type Object🔥
+### Media Type Object
 
 ```yaml
 # Schema Object | Reference Object
@@ -290,9 +376,16 @@ example:
 examples: 
 # Map[string, Encoding Object]
 encoding:
+
+# 3.2.x, SchemaObject | ReferenceObject
+itemSchema:
+# 3.2.x, EncodingPropertyObject[]
+prefixEncoding:
+# 3.2.x, EncodingPropertyObject
+itemEncoding:
 ```
 
-### Schema Object🔥🔥🔥
+### Schema Object🔥
 
 ```yaml
 以下关键字直接取自 JSON Schema 定义，并遵循相同规范：
@@ -348,11 +441,16 @@ xml
 externalDocs
 ```
 
-### Reference Object🔥
+### Reference Object
 
 ```yaml
 # REQUIRED, string
 $ref:
+# 3.1.x, string
+summary:
+# 3.1.x, string
+# 可选支持 CommonMark
+description:
 ```
 
 ### Example Object
@@ -361,11 +459,16 @@ $ref:
 # string
 summary:
 # string
+# 可选支持 CommonMark
 description:
 # Any
 value:
 # string
 externalValue:
+# 3.2.x, Any
+dataValue:
+# 3.2.x, string
+serializedValue?:
 ```
 
 ### Encoding Object
@@ -375,6 +478,20 @@ externalValue:
 contentType:
 # Map[string, Header Object | Reference Object]
 headers:
+
+# string
+style:
+# boolean
+explode:
+# boolean
+allowReserved:
+
+# 3.2.x, EncodingObject
+encoding:
+# 3.2.x, EncodingPropertyObject[]
+prefixEncoding:
+# 3.2.x, EncodingPropertyObject
+itemEncoding:
 ```
 
 ### Callback Object
@@ -382,7 +499,7 @@ headers:
 ```yaml
 <name>:
   # Path Item Object
-  <path>:
+  <path>: 
 ```
 
 ### Link Object
@@ -396,7 +513,9 @@ operationId:
 parameters:
 # Any | {expression}
 requestBody:
+
 # string
+# 可选支持 CommonMark
 description:
 # Server Object
 server:
